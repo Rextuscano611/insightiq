@@ -1,0 +1,30 @@
+# Environment variables - NEVER expose these
+.env
+*.env
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python virtual env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,125 @@
+{
+    "priya.mehta@gmail.com": {
+      "customer_id": "IIQ-2019-00101",
+      "name": "Priya Mehta",
+      "age": 34,
+      "email": "priya.mehta@gmail.com",
+      "phone": "+91 98201 11234",
+      "city": "Mumbai",
+      "joined": "March 2019",
+      "premium_status": "Paid",
+      "last_payment": "February 10, 2026 via Net Banking",
+      "policies": [
+        {
+          "policy_id": "POL-TL-2019-001",
+          "name": "SecureLife Term Plan",
+          "type": "Term Life Insurance",
+          "sum_assured": "75 Lakhs",
+          "status": "Active",
+          "start_date": "March 15, 2019",
+          "next_premium_due": "March 15, 2026",
+          "premium_amount": "14,200/year"
+        },
+        {
+          "policy_id": "POL-HL-2021-002",
+          "name": "HealthShield Plus",
+          "type": "Health Insurance",
+          "sum_assured": "10 Lakhs",
+          "status": "Active",
+          "start_date": "June 1, 2021",
+          "next_premium_due": "June 1, 2026",
+          "premium_amount": "8,500/year"
+        }
+      ],
+      "investments": [
+        {
+          "plan_id": "INV-2020-001",
+          "name": "WealthGrow ULIP",
+          "type": "Unit Linked Insurance Plan",
+          "invested_amount": "3,00,000",
+          "current_value": "4,12,500",
+          "maturity_date": "March 2030",
+          "status": "Active"
+        }
+      ]
+    },
+  
+    "arjun.desai@gmail.com": {
+      "customer_id": "IIQ-2020-00245",
+      "name": "Arjun Desai",
+      "age": 45,
+      "email": "arjun.desai@gmail.com",
+      "phone": "+91 97654 22345",
+      "city": "Pune",
+      "joined": "July 2020",
+      "premium_status": "Overdue",
+      "last_payment": "July 5, 2025 via UPI",
+      "policies": [
+        {
+          "policy_id": "POL-TL-2020-003",
+          "name": "SecureLife Term Plan",
+          "type": "Term Life Insurance",
+          "sum_assured": "1 Crore",
+          "status": "Active",
+          "start_date": "July 20, 2020",
+          "next_premium_due": "July 20, 2025",
+          "premium_amount": "22,800/year"
+        }
+      ],
+      "investments": [
+        {
+          "plan_id": "INV-2020-002",
+          "name": "RetireEasy Pension Plan",
+          "type": "Pension Plan",
+          "invested_amount": "5,00,000",
+          "current_value": "6,85,000",
+          "maturity_date": "July 2035",
+          "status": "Active"
+        },
+        {
+          "plan_id": "INV-2022-003",
+          "name": "ChildFuture Savings Plan",
+          "type": "Child Plan",
+          "invested_amount": "1,50,000",
+          "current_value": "1,78,000",
+          "maturity_date": "June 2028",
+          "status": "Active"
+        }
+      ]
+    },
+  
+    "sneha.kulkarni@gmail.com": {
+      "customer_id": "IIQ-2022-00389",
+      "name": "Sneha Kulkarni",
+      "age": 28,
+      "email": "sneha.kulkarni@gmail.com",
+      "phone": "+91 96321 33456",
+      "city": "Nashik",
+      "joined": "January 2022",
+      "premium_status": "Paid",
+      "last_payment": "January 3, 2026 via UPI",
+      "policies": [
+        {
+          "policy_id": "POL-TL-2022-004",
+          "name": "YoungShield Term Plan",
+          "type": "Term Life Insurance",
+          "sum_assured": "50 Lakhs",
+          "status": "Active",
+          "start_date": "January 10, 2022",
+          "next_premium_due": "January 10, 2027",
+          "premium_amount": "9,600/year"
+        }
+      ],
+      "investments": [
+        {
+          "plan_id": "INV-2022-004",
+          "name": "SanchayPlus Guaranteed Plan",
+          "type": "Guaranteed Return Plan",
+          "invested_amount": "2,00,000",
+          "current_value": "2,31,000",
+          "maturity_date": "January 2032",
+          "status": "Active"
+        }
+      ]
+    }
+  }
