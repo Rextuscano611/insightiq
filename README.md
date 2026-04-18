@@ -56,4 +56,4 @@ npm run dev
 - Role-based access control
 - PDF policy summarizer
 - ML-based policy recommendation engine
-- Cloud deployment (Vercel + Render)
+- Cloud deployment 
