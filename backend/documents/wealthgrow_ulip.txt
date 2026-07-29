@@ -1,0 +1,51 @@
+POLICY NAME: WealthGrow ULIP
+POLICY TYPE: Unit Linked Insurance Plan
+POLICY ID PREFIX: INV
+
+OVERVIEW:
+WealthGrow ULIP is a unit linked insurance plan that combines life insurance protection with market-linked investment. A portion of the premium goes towards life cover and the remaining is invested in funds of the policyholder's choice.
+
+FUND OPTIONS:
+- Equity Growth Fund: 80-100% equity, high risk, high return potential (historical returns 12-15%)
+- Balanced Advantage Fund: 40-60% equity and debt, medium risk (historical returns 9-12%)
+- Debt Secure Fund: 80-100% debt instruments, low risk, stable returns (historical returns 7-8%)
+- Liquid Fund: Money market instruments, lowest risk (historical returns 6-7%)
+
+COVERAGE AND BENEFITS:
+- Life Cover: Higher of sum assured or fund value paid to nominee on death
+- Maturity Benefit: Fund value paid to policyholder at end of policy term
+- Partial Withdrawal: Allowed after 5 year lock in period, maximum 20% of fund value per year
+- Fund Switching: 12 free switches per year between available funds
+- Top Up Premium: Additional investments allowed at any time after first year
+- Loyalty Additions: Extra units added at end of 10th year and every 5 years thereafter
+
+CHARGES:
+- Premium Allocation Charge: 3% in first year, 2% in second and third year, nil thereafter
+- Policy Administration Charge: Rs 500 per month
+- Fund Management Charge: 1.35% per annum of fund value
+- Mortality Charge: Deducted monthly based on age and sum at risk
+- Surrender Charge: Applicable only during first 5 years
+
+LOCK IN PERIOD:
+- Mandatory 5 year lock in period
+- No withdrawals or surrender allowed during lock in period
+- Policy can be surrendered after 5 years with full fund value
+
+ELIGIBILITY:
+- Minimum entry age: 18 years
+- Maximum entry age: 60 years
+- Minimum policy term: 10 years
+- Minimum premium: Rs 24,000 per year
+
+EXCLUSIONS:
+- Death due to suicide within first year — only fund value returned to nominee
+- No life cover during premium discontinuance period
+
+CLAIM PROCESS:
+- Death claim: Nominee submits death certificate and policy documents
+- Claim processed within 15 working days
+- Fund value calculated based on NAV on date of death
+
+TAX BENEFITS:
+- Premiums up to 10% of sum assured eligible under Section 80C
+- Maturity proceeds tax free under Section 10(10D) if annual premium does not exceed 10% of sum assured

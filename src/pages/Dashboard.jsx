@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import CustomerPanel from "../components/CustomerPanel";
 import ChatBox from "../components/ChatBox";
+import PDFSummarizer from "../components/PDFSummarizer";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -9,6 +10,7 @@ export default function Dashboard() {
   const [customer, setCustomer] = useState(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
+  const [activeTab, setActiveTab] = useState("chat");
   const userName = localStorage.getItem("insightiq_user") || "Agent";
 
   useEffect(() => {
@@ -45,6 +47,7 @@ export default function Dashboard() {
 
       const data = await res.json();
       setCustomer(data);
+      setActiveTab("chat");
     } catch (err) {
       setSearchError("Could not connect to server. Make sure the backend is running.");
     } finally {
@@ -78,11 +81,13 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Search bar in navbar */}
+        {/* Search bar */}
         <div style={styles.searchWrap}>
           <div style={styles.searchIcon}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888780" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="#888780" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
             </svg>
           </div>
           <input
@@ -133,16 +138,41 @@ export default function Dashboard() {
       {/* Main body */}
       <div style={styles.body}>
 
-        {/* Left sidebar — customer panel */}
+        {/* Left sidebar */}
         <div style={styles.sidebar}>
           <CustomerPanel customer={customer} />
         </div>
 
-        {/* Right panel — chat */}
-        <div style={styles.chatArea}>
-          <ChatBox customer={customer} />
-        </div>
+        {/* Right panel */}
+        <div style={styles.rightPanel}>
 
+          {/* Tab bar */}
+          <div style={styles.tabBar}>
+            <button
+              style={activeTab === "chat" ? styles.tabActive : styles.tab}
+              onClick={() => setActiveTab("chat")}
+            >
+              💬 Customer Chat
+            </button>
+            <button
+              style={activeTab === "pdf" ? styles.tabActive : styles.tab}
+              onClick={() => setActiveTab("pdf")}
+            >
+              📄 PDF Summarizer
+            </button>
+          </div>
+
+          {/* Tab content */}
+          <div style={styles.tabContent}>
+            {activeTab === "chat" && (
+              <ChatBox customer={customer} />
+            )}
+            {activeTab === "pdf" && (
+              <PDFSummarizer />
+            )}
+          </div>
+
+        </div>
       </div>
     </div>
   );
@@ -326,10 +356,44 @@ const styles = {
     borderRight: "0.5px solid #e2e0d8",
     overflowY: "auto",
   },
-  chatArea: {
+  rightPanel: {
     flex: 1,
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
+  },
+  tabBar: {
+    display: "flex",
+    gap: "0",
+    background: "#ffffff",
+    borderBottom: "0.5px solid #e2e0d8",
+    padding: "0 16px",
+    flexShrink: 0,
+  },
+  tab: {
+    padding: "12px 16px",
+    fontSize: "13px",
+    color: "#888780",
+    background: "transparent",
+    border: "none",
+    borderBottom: "2px solid transparent",
+    cursor: "pointer",
+    fontWeight: "400",
+  },
+  tabActive: {
+    padding: "12px 16px",
+    fontSize: "13px",
+    color: "#1A56DB",
+    background: "transparent",
+    border: "none",
+    borderBottom: "2px solid #1A56DB",
+    cursor: "pointer",
+    fontWeight: "600",
+  },
+  tabContent: {
+    flex: 1,
+    overflow: "hidden",
+    display: "flex",
+    flexDirection: "column",
   },
 };

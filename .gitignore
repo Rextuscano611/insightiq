@@ -1,8 +1,6 @@
-# Environment variables - NEVER expose these
+# Environment variables
 .env
 *.env
-.env.local
-.env.production
 
 # Dependencies
 node_modules/
@@ -28,3 +26,11 @@ env/
 # IDE
 .vscode/
 .idea/
+
+# Database files — auto generated on startup
+backend/insightiq.db
+insightiq.db
+
+# ChromaDB — auto generated on startup
+backend/chroma_db/
+chroma_db/

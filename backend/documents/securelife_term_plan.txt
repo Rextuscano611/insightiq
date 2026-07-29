@@ -1,0 +1,53 @@
+POLICY NAME: SecureLife Term Plan
+POLICY TYPE: Term Life Insurance
+POLICY ID PREFIX: POL-TL
+
+OVERVIEW:
+SecureLife Term Plan is a pure protection plan that provides financial security to the nominee in case of the policyholder's death during the policy term. It offers high life cover at affordable premiums with no maturity benefit.
+
+COVERAGE AND BENEFITS:
+- Death Benefit: Full sum assured paid to nominee upon death of policyholder during policy term
+- Terminal Illness Benefit: 50% of sum assured paid in advance if diagnosed with terminal illness
+- Accidental Death Rider: Additional sum assured equal to base cover paid in case of accidental death
+- Accidental Disability Rider: Monthly income of 1% of sum assured for 10 years on permanent disability due to accident
+- Waiver of Premium: All future premiums waived if policyholder becomes permanently disabled
+
+ELIGIBILITY:
+- Minimum entry age: 18 years
+- Maximum entry age: 65 years
+- Minimum policy term: 10 years
+- Maximum policy term: 40 years
+- Minimum sum assured: Rs 25 Lakhs
+- Maximum sum assured: No limit subject to underwriting
+
+PREMIUM PAYMENT:
+- Payment frequency options: Annual, Semi-annual, Quarterly, Monthly
+- Grace period: 30 days for annual and semi-annual, 15 days for monthly
+- Premium remains constant throughout the policy term
+- Online discount of 2% available on premiums paid via net banking or UPI
+
+EXCLUSIONS — WHAT IS NOT COVERED:
+- Death due to suicide within first 12 months of policy issuance
+- Death due to participation in criminal or illegal activities
+- Death due to influence of alcohol or drugs
+- Death due to war, civil war, or nuclear contamination
+- Self-inflicted injuries leading to death
+
+CLAIM PROCESS:
+- Nominee must intimate the company within 90 days of death
+- Submit original death certificate, policy document, and nominee ID proof
+- Claim processed within 30 working days of receiving all documents
+- Claim amount paid directly to nominee's bank account via NEFT
+
+LAPSE AND REVIVAL:
+- Policy lapses if premium not paid within grace period
+- Revival allowed within 5 years of lapse by paying all outstanding premiums with interest
+- Medical examination may be required for revival after 2 years of lapse
+
+FREE LOOK PERIOD:
+- 15 days from receipt of policy document to review terms
+- If not satisfied, policy can be returned for full refund minus medical examination charges
+
+TAX BENEFITS:
+- Premiums paid eligible for deduction under Section 80C up to Rs 1.5 Lakhs
+- Death benefit received by nominee is fully tax free under Section 10(10D)

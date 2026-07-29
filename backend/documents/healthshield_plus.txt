@@ -1,0 +1,59 @@
+POLICY NAME: HealthShield Plus
+POLICY TYPE: Health Insurance
+POLICY ID PREFIX: POL-HL
+
+OVERVIEW:
+HealthShield Plus is a comprehensive health insurance plan that covers hospitalization expenses, day care procedures, and pre and post hospitalization costs. It provides cashless treatment at network hospitals across India.
+
+COVERAGE AND BENEFITS:
+- In-patient Hospitalization: All hospitalization expenses covered for minimum 24 hours admission
+- Day Care Procedures: 540+ day care procedures covered without 24 hour hospitalization requirement
+- Pre-hospitalization: Medical expenses 60 days before hospitalization covered
+- Post-hospitalization: Medical expenses 90 days after discharge covered
+- Ambulance Cover: Up to Rs 3,000 per hospitalization for ambulance charges
+- Organ Donor Cover: Expenses for organ donor's hospitalization covered
+- Domiciliary Treatment: Home treatment covered if hospitalization not possible
+- Annual Health Checkup: Free health checkup once a year after 2 continuous years
+- No Claim Bonus: 10% increase in sum assured for every claim free year up to 50%
+
+ELIGIBILITY:
+- Minimum entry age: 18 years (3 months for children under floater plan)
+- Maximum entry age: 65 years
+- Lifelong renewability guaranteed
+- Pre-existing diseases covered after 3 year waiting period
+
+NETWORK HOSPITALS:
+- 8,000+ cashless network hospitals across India
+- Cashless facility available at all network hospitals
+- Reimbursement available at non-network hospitals
+
+WAITING PERIODS:
+- Initial waiting period: 30 days from policy start (except accidents)
+- Pre-existing disease waiting period: 3 years
+- Specific disease waiting period: 2 years for listed conditions like hernia, cataract, joint replacement
+
+EXCLUSIONS — WHAT IS NOT COVERED:
+- Cosmetic or plastic surgery unless due to accident
+- Dental treatment unless requiring hospitalization
+- Pregnancy and maternity expenses
+- Experimental or unproven treatments
+- Injuries due to self-harm or attempted suicide
+- Treatment outside India
+- Obesity treatment and weight management
+- Vision correction procedures like LASIK
+
+CLAIM PROCESS — CASHLESS:
+- Inform insurer at least 48 hours before planned hospitalization
+- For emergency, inform within 24 hours of admission
+- Hospital submits claim directly to insurer
+- Approval given within 2 hours for emergencies
+
+CLAIM PROCESS — REIMBURSEMENT:
+- Pay hospital bills and collect all original documents
+- Submit claim within 15 days of discharge
+- Reimbursement processed within 30 days
+
+TAX BENEFITS:
+- Premiums paid eligible for deduction under Section 80D
+- Up to Rs 25,000 for self, spouse and children
+- Additional Rs 25,000 for parents (Rs 50,000 if parents are senior citizens)

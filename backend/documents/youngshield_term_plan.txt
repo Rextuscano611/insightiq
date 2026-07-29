@@ -1,0 +1,57 @@
+POLICY NAME: YoungShield Term Plan
+POLICY TYPE: Term Life Insurance
+POLICY ID PREFIX: POL-TL
+
+OVERVIEW:
+YoungShield Term Plan is specially designed for young professionals and first time insurance buyers. It offers high life cover at very low premiums with flexible options to increase cover at key life milestones without medical tests.
+
+COVERAGE AND BENEFITS:
+- Death Benefit: Full sum assured paid to nominee on death during policy term
+- Accidental Death Rider: Additional 100% of sum assured on accidental death
+- Waiver of Premium on Disability: All future premiums waived on permanent total disability due to accident
+- Life Stage Benefit: Option to increase sum assured at marriage, birth of first child, and birth of second child without medical tests
+- Return of Premium Option: All premiums returned at maturity if policyholder survives policy term
+
+LIFE STAGE BENEFIT DETAILS:
+- At marriage: Increase sum assured by up to 50% of original cover
+- At birth of first child: Increase sum assured by up to 25% of original cover
+- At birth of second child: Increase sum assured by up to 25% of original cover
+- Maximum total increase: 100% of original sum assured
+- Increase allowed without medical underwriting
+
+ELIGIBILITY:
+- Minimum entry age: 18 years
+- Maximum entry age: 40 years (specifically designed for young buyers)
+- Minimum policy term: 15 years
+- Maximum policy term: 40 years
+- Minimum sum assured: Rs 25 Lakhs
+
+PREMIUM PAYMENT:
+- Annual premium payment mode recommended for maximum discount
+- Online purchase discount of 5%
+- Female policyholder discount of 5% due to higher life expectancy
+- Non-smoker discount available on declaration and medical verification
+- Grace period: 30 days for annual mode
+
+EXCLUSIONS:
+- Death due to suicide within first 12 months
+- Death due to pre-existing conditions not disclosed at time of application
+- Death due to participation in adventure sports unless rider purchased
+- Death due to war or nuclear risks
+
+CLAIM PROCESS:
+- Nominee to call claim helpline within 90 days of death
+- Documents required: Original policy, death certificate, nominee ID, bank details
+- Claims settled within 7 working days for simple cases
+- Dedicated claim relationship manager assigned for each claim
+
+GRACE PERIOD AND LAPSE:
+- 30 day grace period from premium due date
+- Policy lapses if premium not paid within grace period
+- Revival within 3 years by paying outstanding premiums with 8% interest per annum
+- No medical tests required for revival within 6 months of lapse
+
+TAX BENEFITS:
+- Premiums eligible under Section 80C up to Rs 1.5 Lakhs
+- Death benefit fully exempt under Section 10(10D)
+- Return of premium at maturity also exempt under Section 10(10D)

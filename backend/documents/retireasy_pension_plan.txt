@@ -1,0 +1,51 @@
+POLICY NAME: RetireEasy Pension Plan
+POLICY TYPE: Pension Plan
+POLICY ID PREFIX: INV
+
+OVERVIEW:
+RetireEasy Pension Plan is a traditional non-linked deferred annuity plan that helps build a retirement corpus through regular premium payments. On vesting, the accumulated corpus is used to provide regular pension income for life.
+
+COVERAGE AND BENEFITS:
+- Death Benefit during accumulation: Higher of fund value or 105% of all premiums paid returned to nominee
+- Vesting Benefit: Accumulated corpus available at retirement age chosen by policyholder
+- Annuity Options at Vesting:
+  1. Life annuity: Pension paid for life, stops on death
+  2. Life annuity with return of purchase price: Pension for life, corpus returned to nominee on death
+  3. Joint life annuity: Pension continues to spouse after policyholder death
+  4. Annuity for guaranteed period: Pension guaranteed for 5, 10, or 15 years
+
+ACCUMULATION PHASE:
+- Premium payment term: 10 to 30 years
+- Vesting age: Minimum 45 years, maximum 70 years
+- Guaranteed additions of 3% of annual premium added every year
+- Bonus declared based on company performance
+
+COMMUTATION AT VESTING:
+- Maximum one third of accumulated corpus can be withdrawn as lump sum tax free
+- Remaining corpus must be used to purchase annuity
+- Lump sum withdrawal is tax free under Section 10(10A)
+
+ELIGIBILITY:
+- Minimum entry age: 25 years
+- Maximum entry age: 65 years
+- Minimum premium: Rs 12,000 per year
+- Maximum premium: No limit
+
+SURRENDER:
+- Surrender allowed after 3 years of premium payment
+- Special surrender value calculated based on premiums paid and bonuses
+- Surrendered amount can be used to buy immediate annuity
+
+LOAN FACILITY:
+- Loan up to 80% of surrender value available after 3 policy years
+- Interest rate: 9% per annum
+- Loan must be repaid before vesting
+
+EXCLUSIONS:
+- Death due to suicide within first year — only premiums paid returned to nominee
+
+TAX BENEFITS:
+- Premiums paid eligible under Section 80CCC up to Rs 1.5 Lakhs
+- Combined limit with Section 80C and 80CCD is Rs 1.5 Lakhs
+- One third commutation at vesting is completely tax free
+- Pension income taxable as per income tax slab

@@ -1,10 +1,13 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from google import genai
 from dotenv import load_dotenv
+from database import init_db, get_customer_by_email
+from rag import load_documents, search_documents, is_document_question
 import json
 import os
+import fitz  # PyMuPDF
 
 load_dotenv()
 
@@ -20,11 +23,11 @@ app.add_middleware(
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "data", "customers.json")
-
-def load_customers():
-    with open(DATA_PATH, "r") as f:
-        return json.load(f)
+# Initialize database and RAG on startup
+print("Initializing InsightIQ...")
+init_db()
+load_documents()
+print("InsightIQ ready!")
 
 
 class LookupRequest(BaseModel):
@@ -39,27 +42,26 @@ class ChatRequest(BaseModel):
 
 @app.get("/")
 def root():
-    return {"status": "InsightIQ backend is running"}
+    return {"status": "InsightIQ backend is running with RAG"}
 
 
 @app.post("/lookup")
 def lookup_customer(req: LookupRequest):
-    customers = load_customers()
     email = req.email.strip().lower()
-    if email not in customers:
+    customer = get_customer_by_email(email)
+    if not customer:
         raise HTTPException(status_code=404, detail="Customer not found")
-    return customers[email]
+    return customer
 
 
 @app.post("/chat")
 def chat(req: ChatRequest):
-    customers = load_customers()
     email = req.email.strip().lower()
+    customer = get_customer_by_email(email)
 
-    if email not in customers:
+    if not customer:
         raise HTTPException(status_code=404, detail="Customer not found")
 
-    customer = customers[email]
     customer_json = json.dumps(customer, indent=2)
 
     history_text = ""
@@ -68,25 +70,57 @@ def chat(req: ChatRequest):
             role = "Agent" if msg["role"] == "user" else "InsightIQ"
             history_text += f"{role}: {msg['content']}\n"
 
-    prompt = f"""You are InsightIQ, an AI-powered internal CRM assistant for an insurance company.
-You help company agents and managers quickly retrieve and understand customer information.
+    document_context = ""
+    if is_document_question(req.question):
+        document_context = search_documents(req.question)
+        print(f"RAG triggered for: {req.question}")
+    else:
+        print(f"Direct DB answer for: {req.question}")
 
-You have access to the following customer's complete data:
+    if document_context:
+        prompt = f"""You are InsightIQ, an AI-powered internal CRM assistant for an insurance company.
+You help agents retrieve and understand customer information accurately.
+
+CUSTOMER DATA FROM DATABASE:
 {customer_json}
 
-Previous conversation:
+RELEVANT POLICY DOCUMENT INFORMATION:
+{document_context}
+
+PREVIOUS CONVERSATION:
 {history_text}
 
-Agent's question: {req.question}
+AGENT QUESTION: {req.question}
 
 Instructions:
-- Answer clearly and professionally in 2-4 sentences
-- Use the customer data above to answer accurately
+- Answer using BOTH the customer data and policy document information above
+- Be specific — mention exact values from customer data where relevant
 - Always refer to the customer by their first name
-- Format currency values properly (e.g. Rs 50 Lakhs, Rs 14,200)
-- If premium is overdue, mention it clearly and suggest a follow-up
-- Do not make up any information not present in the data
-- Keep the tone professional and helpful
+- Format currency as Rs X Lakhs or Rs X,XXX
+- If premium is overdue mention it and suggest follow up
+- Keep answer professional and clear in 3-5 sentences
+- Do not make up information not present in the data above
+"""
+    else:
+        prompt = f"""You are InsightIQ, an AI-powered internal CRM assistant for an insurance company.
+You help agents retrieve and understand customer information accurately.
+
+CUSTOMER DATA FROM DATABASE:
+{customer_json}
+
+PREVIOUS CONVERSATION:
+{history_text}
+
+AGENT QUESTION: {req.question}
+
+Instructions:
+- Answer directly using the customer data above
+- Be specific — mention exact values, dates, and amounts
+- Always refer to the customer by their first name
+- Format currency as Rs X Lakhs or Rs X,XXX
+- If premium is overdue mention it and suggest follow up
+- Keep answer professional and clear in 2-4 sentences
+- Do not make up information not present in the data above
 """
 
     response = client.models.generate_content(
@@ -94,4 +128,102 @@ Instructions:
         contents=prompt
     )
 
-    return {"answer": response.text}
+    return {
+        "answer": response.text,
+        "rag_used": bool(document_context)
+    }
+
+
+@app.post("/summarize")
+async def summarize_pdf(file: UploadFile = File(...)):
+    # Validate file type
+    if not file.filename.endswith(".pdf"):
+        raise HTTPException(
+            status_code=400,
+            detail="Only PDF files are supported"
+        )
+
+    # Read uploaded PDF bytes
+    pdf_bytes = await file.read()
+
+    # Check file size — max 10MB
+    if len(pdf_bytes) > 10 * 1024 * 1024:
+        raise HTTPException(
+            status_code=400,
+            detail="File too large. Maximum size is 10MB"
+        )
+
+    # Extract text from PDF using PyMuPDF
+    try:
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        extracted_text = ""
+        for page in doc:
+            extracted_text += page.get_text()
+        doc.close()
+    except Exception as e:
+        raise HTTPException(
+            status_code=400,
+            detail="Could not read PDF file. Please make sure it is a valid PDF."
+        )
+
+    if not extracted_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="PDF appears to be empty or contains only images. Please upload a text-based PDF."
+        )
+
+    # Limit text to avoid token limit — take first 8000 characters
+    extracted_text = extracted_text[:8000]
+
+    # Build summarization prompt
+    prompt = f"""You are an expert insurance document analyst at InsightIQ.
+An agent has uploaded a policy document for analysis.
+Read the following insurance policy document text carefully and provide a structured summary.
+
+DOCUMENT TEXT:
+{extracted_text}
+
+Provide a clear structured summary with these exact sections:
+
+POLICY OVERVIEW:
+(2-3 sentences describing what this policy is and who it is for)
+
+KEY BENEFITS:
+(List the main benefits and coverage points)
+
+WHAT IS NOT COVERED (EXCLUSIONS):
+(List the main exclusions clearly)
+
+CLAIM PROCESS:
+(How to file a claim — steps involved)
+
+PREMIUM AND PAYMENT:
+(Premium details, payment frequency, grace period if mentioned)
+
+TAX BENEFITS:
+(Any tax deductions or exemptions mentioned)
+
+IMPORTANT TERMS:
+(Any important conditions, waiting periods, or terms agents should know)
+
+Keep each section concise and in plain simple English that any agent can understand.
+Avoid insurance jargon where possible.
+"""
+
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+        summary = response.text
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail="AI summarization failed. Please try again."
+        )
+
+    return {
+        "filename": file.filename,
+        "pages": len(fitz.open(stream=pdf_bytes, filetype="pdf")),
+        "summary": summary
+    }
