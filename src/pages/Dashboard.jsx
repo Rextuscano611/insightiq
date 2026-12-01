@@ -165,7 +165,7 @@ export default function Dashboard() {
           {/* Tab content */}
           <div style={styles.tabContent}>
             {activeTab === "chat" && (
-              <ChatBox customer={customer} />
+              <ChatBox customer={customer} onCustomerUpdated={setCustomer} />
             )}
             {activeTab === "pdf" && (
               <PDFSummarizer />

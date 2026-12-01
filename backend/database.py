@@ -92,6 +92,17 @@ def init_db():
             policy_id TEXT,
             FOREIGN KEY (customer_email) REFERENCES customers(email)
         );
+
+        CREATE TABLE IF NOT EXISTS audit_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            timestamp TEXT NOT NULL,
+            agent TEXT,
+            customer_email TEXT NOT NULL,
+            action TEXT NOT NULL,
+            field TEXT,
+            old_value TEXT,
+            new_value TEXT
+        );
     """)
 
     cursor.execute("SELECT COUNT(*) FROM customers")

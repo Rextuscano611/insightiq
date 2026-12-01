@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-export default function ChatBox({ customer }) {
+export default function ChatBox({ customer, onCustomerUpdated }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,11 +32,12 @@ export default function ChatBox({ customer }) {
           email: customer.email,
           question: question,
           history: messages,
+          agent: localStorage.getItem("insightiq_user") || "Agent",
         }),
       });
 
       const data = await res.json();
-      const aiMsg = { role: "ai", content: data.answer };
+      const aiMsg = { role: "ai", content: data.answer, pending: data.pending_action || null };
       setMessages([...updatedMessages, aiMsg]);
     } catch (err) {
       setMessages([
@@ -46,6 +47,44 @@ export default function ChatBox({ customer }) {
           content:
             "I'm receiving too many requests right now. Please wait 30 seconds and try again.",
         },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Agent clicked Confirm or Cancel on a proposed database change
+  const resolvePending = async (index, confirmed) => {
+    const token = messages[index]?.pending?.token;
+    if (!token) return;
+
+    // Remove the buttons straight away so a double click cannot submit twice
+    setMessages((prev) => prev.map((m, i) => (i === index ? { ...m, pending: null } : m)));
+
+    if (!confirmed) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "ai", content: "Okay, I've cancelled that change. Nothing was updated." },
+      ]);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("http://localhost:8000/chat/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Update failed");
+
+      setMessages((prev) => [...prev, { role: "ai", content: data.answer }]);
+      if (data.customer && onCustomerUpdated) onCustomerUpdated(data.customer);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "ai", content: `The update was not applied. ${err.message}` },
       ]);
     } finally {
       setLoading(false);
@@ -139,6 +178,24 @@ export default function ChatBox({ customer }) {
             </div>
             <div style={msg.role === "user" ? styles.userBubble : styles.aiBubble}>
               {msg.content}
+              {msg.pending && (
+                <div style={styles.confirmRow}>
+                  <button
+                    style={styles.confirmBtn}
+                    onClick={() => resolvePending(i, true)}
+                    disabled={loading}
+                  >
+                    Confirm update
+                  </button>
+                  <button
+                    style={styles.cancelBtn}
+                    onClick={() => resolvePending(i, false)}
+                    disabled={loading}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -329,6 +386,30 @@ const styles = {
     cursor: "pointer",
     textAlign: "left",
     transition: "background 0.15s",
+  },
+  confirmRow: {
+    display: "flex",
+    gap: "8px",
+    marginTop: "10px",
+  },
+  confirmBtn: {
+    background: "#1A56DB",
+    color: "#ffffff",
+    border: "none",
+    borderRadius: "8px",
+    padding: "6px 12px",
+    fontSize: "12px",
+    fontWeight: "500",
+    cursor: "pointer",
+  },
+  cancelBtn: {
+    background: "#ffffff",
+    color: "#5a5a54",
+    border: "0.5px solid #d1cfc7",
+    borderRadius: "8px",
+    padding: "6px 12px",
+    fontSize: "12px",
+    cursor: "pointer",
   },
   typingDots: {
     display: "flex",

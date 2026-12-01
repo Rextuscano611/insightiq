@@ -5,6 +5,7 @@ from google import genai
 from dotenv import load_dotenv
 from database import init_db, get_customer_by_email
 from rag import load_documents, search_documents, is_document_question
+from actions import try_propose_update, confirm_action
 import json
 import os
 import fitz  # PyMuPDF
@@ -38,6 +39,11 @@ class ChatRequest(BaseModel):
     email: str
     question: str
     history: list = []
+    agent: str = "Agent"
+
+
+class ConfirmRequest(BaseModel):
+    token: str
 
 
 @app.get("/")
@@ -61,6 +67,20 @@ def chat(req: ChatRequest):
 
     if not customer:
         raise HTTPException(status_code=404, detail="Customer not found")
+
+    # Is the agent asking to CHANGE data? If so, propose it and wait for confirmation.
+    proposal = try_propose_update(client, req.question, customer, req.agent)
+    if proposal:
+        if proposal["type"] == "confirm":
+            return {
+                "answer": f"I can do that. {proposal['summary']} Please confirm to apply this change.",
+                "rag_used": False,
+                "pending_action": {
+                    "token": proposal["token"],
+                    "summary": proposal["summary"],
+                },
+            }
+        return {"answer": proposal["message"], "rag_used": False}
 
     customer_json = json.dumps(customer, indent=2)
 
@@ -132,6 +152,14 @@ Instructions:
         "answer": response.text,
         "rag_used": bool(document_context)
     }
+
+
+@app.post("/chat/confirm")
+def chat_confirm(req: ConfirmRequest):
+    result = confirm_action(req.token)
+    if result["type"] == "error":
+        raise HTTPException(status_code=400, detail=result["message"])
+    return {"answer": result["message"], "customer": result["customer"]}
 
 
 @app.post("/summarize")
